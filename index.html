@@ -2,14 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/Addons.js" />
     <link rel="icon" type="image/svg+xml" href="/frost.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frost game</title>
     <script type="importmap">
       {
         "imports": {
-          "three": "https://esm.sh/three@0.182.0",
-          "three/examples/jsm/Addons.js": "https://esm.sh/three@0.182.0/examples/jsm/Addons.js"
+          "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+          "three/examples/jsm/Addons.js": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/Addons.js"
         }
       }
     </script>
