@@ -5,6 +5,8 @@ import '@/assets/icons/icon-font.js';
 import { useRef, useEffect /* , useState */ } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../Store/store';
+import { Suspense } from 'react';
+import Loading from '@/components/Loading/Loading';
 const menuItems = [
   {
     label: '爬虫',
@@ -209,7 +211,9 @@ const Home = () => {
           </div>
         </div>
         <div className={styles.mainContainer}>
-          <Outlet />
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
         </div>
       </div>
     </>

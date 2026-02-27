@@ -1,0 +1,72 @@
+/* 居中占位容器 */
+.loading_wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px; /* 保证 Loading 有足够的展示空间 */
+}
+
+/* 旋转主容器 */
+.comet_spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+
+  /* 
+    动画核心：
+    spin-ccw: 逆时针旋转
+    1.2s: 旋转一圈的时间
+    ease-in: 缓动函数，实现“越转越快”的视觉感受（先慢后快）
+    infinite: 无限循环
+  */
+  animation: spin-ccw 1.2s ease-in infinite;
+}
+
+/* 逆时针旋转动画：从 360度 退回 0度 */
+@keyframes spin-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* 包装每个圆球的虚拟轨道 */
+.comet-dot {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+
+  /* 
+    排布逻辑：一共8个球，360/8 = 45度一个。
+    为了让头部最大球 (index=7) 停在底部，我们需要把它旋转到 0 度。
+    越小的球要作为尾巴“跟在后面”，所以角度依次递增 45 度。
+  */
+  transform: rotate(calc((7 - var(--dot-index)) * 45deg));
+}
+
+/* 画出真正的圆球主体 */
+.comet-dot::after {
+  content: '';
+  position: absolute;
+  /* 强制把球钉在虚拟轨道的正底部 (6点钟方向) */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* 接收来自 React 传过来的动态 CSS 变量 */
+  width: var(--dot-size);
+  height: var(--dot-size);
+  opacity: var(--dot-opacity);
+
+  background-color: #1677ff; /* 现代高亮蓝，你可以改成你们项目的主题色 */
+  border-radius: 50%;
+
+  /* 给最大的头部球加一点点发光效果，更灵动 */
+  box-shadow: 0 0 8px rgba(22, 119, 255, calc(var(--dot-opacity) - 0.5));
+}
