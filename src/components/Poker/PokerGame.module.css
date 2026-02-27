@@ -1,0 +1,313 @@
+/* PokerGame.module.css */
+
+.gameContainer {
+  width: 100%;
+  height: 100%;
+  background-color: #2e7d32; /* 经典深绿色 */
+  background-image: url('/image/lobby.png');
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: white;
+  font-family: sans-serif;
+  user-select: none;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 24px;
+  color: white;
+}
+
+/* --- 顶部栏 --- */
+.topBar {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.exitBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.roomStats {
+  display: flex;
+  gap: 15px;
+  font-weight: bold;
+  /* user-select: text; */
+}
+.roomId {
+  user-select: all;
+}
+.bottomCards {
+  display: flex;
+  gap: 5px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.hiddenBottom {
+  width: 80px;
+  height: 40px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #ccc;
+  border-radius: 4px;
+}
+
+/* --- 桌面区域 --- */
+.tableArea {
+  flex: 1;
+  position: relative;
+  width: 100%;
+}
+
+.centerTable {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none; /* 防止遮挡 */
+}
+
+.lastPlayed {
+  display: flex;
+  gap: 0; /* 牌默认有挤压效果 */
+}
+
+/* 玩家头像定位 */
+.playerWrapper {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  transition: all 0.3s;
+}
+
+.left {
+  top: 30%;
+  left: 20px;
+}
+
+.right {
+  top: 30%;
+  right: 20px;
+}
+
+.avatarBox {
+  position: relative;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background: #eee;
+  border-radius: 50%;
+  border: 3px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: #333;
+  font-weight: bold;
+}
+
+.roleBadge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #f1c40f;
+  color: #333;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.activeTurn .avatar {
+  border-color: #f1c40f;
+  box-shadow: 0 0 15px #f1c40f;
+}
+
+.metaData {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-top: 5px;
+  text-align: center;
+}
+
+.playerName {
+  font-size: 12px;
+  max-width: 80px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cardCount {
+  font-size: 12px;
+  color: #ffd700;
+}
+.statusText {
+  font-size: 12px;
+  color: #00e676;
+  margin-top: 2px;
+}
+
+/* --- 底部：我的区域 --- */
+.myArea {
+  height: 250px; /* 预留给手牌和按钮 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+
+.actionToolbar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  z-index: 20;
+}
+
+.btnPrimary,
+.btnSecondary,
+.btnDanger,
+.btnSuccess {
+  padding: 8px 24px;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s;
+}
+
+.btnPrimary {
+  background: #2196f3;
+  color: white;
+}
+.btnSecondary {
+  background: #78909c;
+  color: white;
+}
+.btnDanger {
+  background: #f44336;
+  color: white;
+}
+.btnSuccess {
+  background: #4caf50;
+  color: white;
+}
+.btnSuccess:disabled {
+  background: #a5d6a7;
+  cursor: not-allowed;
+}
+
+.btnPrimary:active {
+  transform: scale(0.95);
+}
+
+/* 手牌容器 */
+.handContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: 130px;
+}
+
+.handWrapper {
+  display: flex;
+  align-items: center;
+  padding-left: 40px; /* 抵消第一张牌的负margin */
+}
+
+/* 卡牌位置微调 */
+.cardPosition {
+  margin-left: -45px; /* 牌与牌的重叠距离 */
+  transition: margin 0.2s ease;
+}
+
+.myInfoBadge {
+  position: absolute;
+  bottom: 150px;
+  left: 5rem;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 1.2rem;
+}
+
+/* --- 卡牌样式 --- */
+.card {
+  width: 6rem;
+  height: 8rem;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card.small {
+  width: 3rem;
+  height: 4rem;
+  font-size: 0.7em;
+  margin-left: 0;
+  overflow: hidden;
+}
+.card.selected {
+  transform: translateY(-25px);
+  border: 2px solid #2196f3;
+}
+
+.card.red {
+  color: #d32f2f;
+}
+.card.black {
+  color: #212121;
+}
+
+.cardRank {
+  font-size: 0.8rem;
+  font-weight: bold;
+  align-self: flex-start;
+  line-height: 1;
+}
+
+.cardSuit {
+  font-size: 32px;
+  margin-top: auto;
+  margin-bottom: auto;
+}

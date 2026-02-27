@@ -1,0 +1,91 @@
+.sideBar {
+  padding: 8px;
+  width: 100px;
+  border: 0.3px solid rgba(17, 17, 17, 0.5);
+  height: 100%;
+  background: #eeeeee;
+  /* background-image: url('/image/sideBar.png');
+  background-size: cover;
+  background-position: center center; */
+  position: relative;
+}
+.login {
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0.8rem;
+  margin: 0;
+  background: linear-gradient(135deg, rgba(48, 46, 48, 0.2), rgba(14, 13, 12, 0.973));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  backdrop-filter: blur;
+  font-size: 0.6rem;
+}
+
+.sideItem,
+.snow {
+  margin: 5px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(48, 46, 48, 0.2), rgba(14, 13, 12, 0.973));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  backdrop-filter: blur;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  text-align: center;
+  transition: all 0.3s ease;
+  font-size: 0.8em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#snowBg {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent;
+  left: 0;
+  top: 0;
+}
+
+.sideItem:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.totalContainer {
+  display: flex;
+  height: 100%;
+  position: relative;
+}
+
+.mainContainer {
+  flex: 1 1 auto;
+  padding-left: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eeeeee;
+  border-radius: 0px;
+  margin-left: 10px;
+  position: relative;
+}
+
+.snow {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.snow:hover {
+  outline: none;
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.snow:focus {
+  outline: none;
+}
+
+.snow:active {
+  transform: scale(0.95);
+}

@@ -1,0 +1,45 @@
+name: 前端自动化部署流水线
+on:
+  push:
+    branches:[main]
+jobs:
+  quality-check:
+    runs-on:ubuntu-latest
+    steps:
+      -name: Checkout Code
+      uses: actions/checkout@v4
+
+      -name: Setup nodejs
+      uses: actions/setup-node@v4
+      with: 
+        node-version:'20'
+      
+      -name: Cache Dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.npm
+        key: ${{runer.os}}-node-${{hashFiles('**/package-lock.json')}}
+
+      -name: Install Dependencies
+      run: npm ci 
+      
+      -name: Lint Check
+      run: npm run type-check
+
+      -name: Type Check
+      run: npm run type-check
+      
+      -name: Run Unit Test
+      run: npm run test
+
+  build-and-deploy:
+    needs: quality-check
+    runs-on: ubuntu-latest
+    steps:
+      -uses: actions/checkout@v4
+    
+      -name: Build Project
+      run: 
+        npm ci
+        npm run build
+        

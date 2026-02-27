@@ -1,0 +1,56 @@
+.gameBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  column-gap: 20px;
+  justify-items: center;
+  align-items: center;
+}
+.background {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/image/lanternLobby.png');
+  background-size: cover;
+  background-position: center center;
+}
+.colFlex {
+  display: flex;
+  flex-direction: column;
+  justify-content: top;
+  align-items: center;
+  width: 50px;
+  height: 312px;
+}
+
+.redCol,
+.greenCol,
+.blueCol {
+  grid-row: 1;
+  width: 50px;
+  height: 26px;
+}
+
+.redCol {
+  grid-column: 1;
+  background-color: rgba(255, 0, 0, 0.8);
+}
+
+.greenCol {
+  grid-column: 2;
+  background-color: rgba(0, 255, 0, 0.8);
+}
+
+.blueCol {
+  grid-column: 3;
+  background-color: rgba(0, 0, 255, 0.8);
+}
+
+.lantern {
+  height: 26px;
+  width: 26px;
+  border-radius: 13px;
+  box-shadow: 10px 2px 10px rgba(2, 2, 11, 0.8);
+  margin: 0px;
+}

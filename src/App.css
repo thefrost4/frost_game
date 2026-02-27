@@ -1,0 +1,24 @@
+#root {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.appContainer {
+  width: 100vw;
+  height: 100vh;
+  background: #f8f9fa;
+  max-width: 1280px;
+  padding: 1rem;
+  margin: 0 auto;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+button:focus,
+button:hover {
+  outline: none !important;
+  border-color: transparent !important;
+}

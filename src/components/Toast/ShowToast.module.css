@@ -1,0 +1,39 @@
+.container {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.toastItemWrapper {
+  padding: 0;
+  overflow: visible;
+  margin: 0.1rem;
+  font-size: 0.6rem;
+  display: flex;
+  transform: translateY(0);
+  /* 父容器由子容器撑开，动画过程中父容器max-height小于子容器，为了让子容器能正常显示 */
+  transition:
+    transform 0.3s ease,
+    margin 0.3 ease,
+    height 0.3 ease;
+}
+.toastItem {
+  max-width: 50vw;
+  margin: 0 0.3rem;
+  padding: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.toastExit.toastItem {
+  transform: translateY(-2rem);
+  opacity: 0;
+  pointer-events: none;
+  /* 上升和透明动画 */
+}
+.toastItemWrapper.toastExit {
+  margin: 0;
+  max-height: 0;
+  pointer-events: none;
+  /* 修改max-height让后面的元素顶上来 */
+}

@@ -1,0 +1,127 @@
+.chessBoard {
+  display: inline-grid;
+  border: 2px solid #000000;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+.locked {
+  pointer-events: none;
+  filter: grayscale(0.5);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.mineArea {
+  flex: 2 0 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.regameButton {
+  padding: 0.1rem;
+  font-size: 0.6rem;
+  margin: 0 0 0.2rem;
+  cursor: pointer;
+  background-image: linear-gradient(80deg, #b4c7bb, #a8eca8);
+}
+
+.header {
+  padding: 0.1rem;
+  width: 60%;
+  font-size: 0.6rem;
+}
+
+.gameContainer {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-image: url('/image/sweep.png');
+  background-size: cover;
+  background-position: 0 center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.adjustItem {
+  display: flex;
+  flex-direction: row;
+}
+
+.showNumber {
+  border: transparent;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: row;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-left: 4px;
+  /* 让箭头离数字近一点 */
+  padding: 2px;
+}
+
+.upBtn,
+.downBtn {
+  padding: 0.1rem;
+  color: black;
+  /* 变成浅灰色 */
+  font-size: 0.6rem;
+  /* 缩小字号，显得精巧 */
+  cursor: pointer;
+  /* 鼠标变手型 */
+  transition: all 0.2s;
+  /* 颜色变化平滑一点 */
+  line-height: 1;
+  user-select: none;
+  /* 防止点击太快选中了文字 */
+}
+
+/* inline元素不能设置width，设置了也无法生效 */
+
+.cell {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  box-sizing: border-box;
+  margin: 0;
+  border-top: 3px solid white;
+  border-left: 3px solid white;
+  border-right: 3px solid gray;
+  border-bottom: 3px solid gray;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.cell.open {
+  border: 1px solid #7b7b7b;
+  background-color: #d1d1d1;
+}
+
+.cell.mine {
+  background-color: red;
+}
+
+.n1 {
+  color: blue;
+}
+
+.n2 {
+  color: green;
+}
+
+.n3 {
+  color: red;
+}
+
+.n4 {
+  color: darkblue;
+}

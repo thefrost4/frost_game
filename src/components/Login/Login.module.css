@@ -1,0 +1,100 @@
+.loginPage {
+  background-color: #ebebe4;
+  width: 50%;
+
+  border-radius: 0.3rem;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  translate: 0 -20px;
+}
+
+.backgroundPage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.usernameItem {
+  display: flex;
+  border-radius: 6px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.passwordItem {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 6px;
+}
+
+.emailItem {
+  display: flex;
+  justify-content: space-between;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.notChosen {
+  color: #a19f9f;
+}
+
+.eyeIcon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.loginOrRegister {
+  cursor: pointer;
+  margin: 0px 10px 20px;
+}
+
+.selectArea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.submitBtn {
+  /* 1. 尺寸控制 */
+  width: 80%;
+  /* 明确告诉它占满一行 (或者你可以写 200px 让它变短) */
+  height: 34px;
+  /* 设定一个舒适的高度 */
+
+  /* 2. 字体美化 */
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  /* 白字 */
+
+  /* 3. 背景与边框 (去除默认丑陋样式) */
+  background-color: #007bff;
+  /* 比如亮蓝色，或者你喜欢的颜色 */
+  border: none;
+  /* 去掉默认的灰色凸起边框 */
+  border-radius: 8px;
+  /* 圆角 */
+
+  /* 4. 鼠标交互 */
+  cursor: pointer;
+  /* 鼠标放上去变小手 */
+  transition: background-color 0.3s;
+  /* 加个颜色渐变动画 */
+}
+
+.submitBtn:hover {
+  background-color: #0056b3;
+  /* 变深一点 */
+}

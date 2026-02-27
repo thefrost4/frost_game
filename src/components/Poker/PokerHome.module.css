@@ -1,0 +1,95 @@
+.beginGameButton {
+  padding: 0.1rem 0.2rem;
+  border-radius: 0.3rem; /* 更圆润的边角，可根据喜好调整 */
+  font-size: 1.2em; /* 稍微放大字体 */
+  font-weight: bold;
+  cursor: pointer;
+  border: none; /* 移除默认边框 */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* 增加文字阴影，使文字更突出 */
+  color: #f0f0f0; /* 浅色文字，对比度高 */
+
+  /* 边框和阴影 - 增强质感 */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* 浅色细边框，模拟高光 */
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.1),
+    0 6px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 4px rgba(255, 255, 255, 0.05); /* 外围微弱发光效果 */
+  background-image: url(/image/button.png); /* 第二层：渐变背景 */
+
+  background-size:
+    /* 祥云图案的尺寸，可以调整 */ cover; /* 渐变背景覆盖整个按钮 */
+  background-position:
+    center center,
+    /* 祥云图案居中 */ center center; /* 渐变背景居中 */
+  background-repeat:
+    repeat,
+    /* 祥云图案重复，形成纹理 */ no-repeat; /* 渐变背景不重复 */
+  color: #f0f0f0;
+  transition:
+    transform 0.2s ease-out,
+    background-color 0.2s;
+}
+.lobby {
+  width: 100%;
+  height: 100%;
+  background-image: url('/image/lobby.png');
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.beginGameButton:hover {
+  background-image: url('/image/cloud-pattern.png'), linear-gradient(145deg, #88dccf, #579e8e); /* 悬停时颜色略微变亮 */
+  background-size:
+    80px auto,
+    /* 保持祥云图案尺寸 */ cover;
+  background-position:
+    center center,
+    center center;
+  background-repeat: repeat, no-repeat;
+  color: #ffffff;
+}
+.buttonContainer {
+  display: flex;
+  gap: 0.6rem;
+}
+.maskLayer {
+  background-color: transparent;
+  backdrop-filter: blur(2rem);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  /* left: 0;
+  top: 0; */
+}
+.joinRoomWrapper {
+  /* display: flex; */
+  background-color: #ebe7e7;
+  padding: 1rem;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 0.4rem;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+.inputWrapper {
+  display: flex;
+}
+.joinRoomInput {
+  display: block;
+  margin: 0.1rem;
+  border-radius: 0.2rem;
+  max-width: 1rem;
+  font-size: 0.8rem;
+  border: 1px solid #cecbcb;
+}
+.joinRoomInput:focus,
+.joinRoomInput:hover {
+  outline: none;
+  transform: translateY(-0.1rem);
+  box-shadow: 2px 2px 3px;
+}
