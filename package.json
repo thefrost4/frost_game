@@ -16,6 +16,7 @@
     "@react-three/fiber": "^9.5.0",
     "@reduxjs/toolkit": "^2.11.2",
     "axios": "^1.13.2",
+    "immer": "^11.1.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hot-toast": "^2.6.0",
